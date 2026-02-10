@@ -1,4 +1,5 @@
 # -*- makefile -*-
+$(info reading $(current_file))
 
 moses.threads ?= -threads $(shell parallel --number-of-cores)
 

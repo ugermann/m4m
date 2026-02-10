@@ -16,7 +16,7 @@ MY_ENTRY += name=$$(ffname)
 MY_ENTRY += num-features=$(strip $3)
 MY_ENTRY += input-factor=$(strip $1)
 MY_ENTRY += output-factor=$(strip $2)
-MY_ENTRY += path=$(abspath $(strip $4)).minphr
+MY_ENTRY += path=$(abspath $(strip $4)).${compactpt.maxrank}.minphr
 $(if ${moses.ini_ttable-limit},MY_ENTRY += table-limit=${moses.ini_ttable-limit})
 PTABLE_ENTRIES += $$(subst $$(space),;,$${MY_ENTRY})
 PTABLES        += $(strip $4).${compactpt.maxrank}.minphr

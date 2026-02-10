@@ -89,9 +89,12 @@ $1.tmp/bwd/scoring.done: | $${wlexdir}/${L1}-given-${L2}.lex.gz
 	$${@D}/scored $$(smooth) --Inverse && touch $$@
 	$$(unlock)
 
-$1.%.gz: $1.txt.gz
+$1.%.txt.gz: $1.txt.gz
 	$$(lock)
-	zcat $1.txt.gz | ${filter-pt} -n $$* | gzip > $$@_ && mv $$@_ $$@
+	zcat $1.txt.gz \
+	| ${filter-pt} -n $$* \
+	| LC_ALL=C sort --parallel=${NUMCORES} \
+	| gzip > $$@_ && $$@_ $$@
 	$$(unlock)
 
 endef 

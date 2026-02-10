@@ -1,8 +1,8 @@
 # -*- Makefile -*-
+$(info reading $(current_file))
 #
 # AS A REGULAR M4M USER, YOU SHOULD NOT HAVE TO CHANGE ANYTHING IN THIS FILE 
 #
-
 ################################################################################
 # Auxiliary functions                                                          #
 ################################################################################
@@ -64,6 +64,6 @@ LMODELS :=
 LMODEL_ENTRIES :=
 
 endef
-clear-locks: | $(shell find -L -type d -name '*.lock')
-	rm -rf $|
+clear-locks: 
+	find -L -type d -name '*.lock' | xargs rm -rf 
 

@@ -1,4 +1,5 @@
 # -*- makefile -*-
+$(info reading $(current_file))
 #
 # Makefile module for GIZA++ alignment (with mgiza)
 # (c) 2011-2012 Ulrich Germann 

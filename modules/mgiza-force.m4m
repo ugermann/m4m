@@ -1,4 +1,5 @@
 # -*- makefile -*-
+$(info reading $(current_file))
 # Makefile for forced alignment with giza
 
 omgiza = ${HOME}/omgiza/bin/mgiza 

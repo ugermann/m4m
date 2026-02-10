@@ -1,4 +1,5 @@
 # -*- Makefile -*-
+$(info reading $(current_file))
 # This module deals with corpus preprocessing.
 #
 # Processing order:
@@ -91,8 +92,12 @@ $1/cased/%.$2: | $1/tok/%.$2.gz
 	$$(unlock)
 endef
 
+$(warning Now here.)
+$(info $(wildcard ${WDIR}/crp/trn/pll/raw/*.${L1}.gz))
+$(warning Now here.)
 pllshards := $(notdir $(patsubst %.${L1}.gz,%,\
 	$(wildcard ${WDIR}/crp/trn/pll/raw/*.${L1}.gz)))
+
 
 .PHONY: pll-ready
 pll-clean = $(addprefix ${WDIR}/crp/trn/pll/clean/, $(pllshards))

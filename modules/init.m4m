@@ -1,4 +1,6 @@
 # -*- Makefile -*-
+$(info reading $(current_file))
+
 .SUFFIXES:  # no implicit rules 
 .SECONDARY: # keep all files created during the make run
 

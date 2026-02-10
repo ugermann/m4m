@@ -1,4 +1,5 @@
 # -*- Makefile -*-
+# $(info reading $(current_file))
 # This module specifies the locations of required scripts and programs
 # default locations of scripts and executables
 
@@ -15,3 +16,4 @@ report               ?= ${MOSES_SCRIPTS}/ems/support/report-experiment-scores.pe
 apply-weights        ?= ${MOSES_SCRIPTS}/ems/support/substitute-weights.perl
 time                 ?= /usr/bin/time
 procmon              ?= ${M4M_SCRIPTS}/procmon.py
+filter-pt            ?= ${MOSES_BIN}/filter-pt
